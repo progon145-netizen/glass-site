@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Остекление коттеджей</title>
+<title>Диадел — алюминиевое остекление коттеджей в Москве и области</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Панорамные окна, витражи и раздвижные двери из алюминия для коттеджей. Бесплатный замер, проект, производство и монтаж своей бригадой.">
+<meta name="description" content="ООО «Диадел»: панорамные окна, витражи и раздвижные двери из алюминия для коттеджей в Москве и Московской области. Системы Alutech, Sial, Татпроф. Собственное производство, бесплатный замер.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,16 +12,16 @@
 /* VOICE occasion: a company website for private-house owners, calm and confident
    IDEA an architect's facade elevation: aluminium mullion grid, glass, measured drawing
    PICTURE a modern cottage at dusk with full-height glazing and warm light inside
-   COLOUR light concrete ground, graphite ink, anodised grey, glass blue, signal orange for actions
+   COLOUR light concrete ground, graphite ink, anodised grey, glass blue, Diadel brand blue #0055BF for actions
    TYPE Onest 600 + Onest 400
    LAYOUT laptop: title + facts, scene full width below; phone: title, buttons, scene, facts */
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#141618);--ink:light-dark(#17191b,#ecedee);--mute:light-dark(#555a5f,#a3a8ad);--alu:light-dark(#3a3f44,#9aa1a7);--line:light-dark(#d6d7d3,#2c3034);--card:light-dark(#ffffff,#1c1f22);--glass:light-dark(#a9cfe0,#3b6478);--acc:#c8441b;--accHi:#e8562a;--accInk:#fff;--dark:light-dark(#1b1e21,#22262a);--field:#25292d;--fieldLine:#747b82;--focus:light-dark(#17191b,#ffffff);--navH:64px}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#141618);--ink:light-dark(#17191b,#ecedee);--mute:light-dark(#555a5f,#a3a8ad);--alu:light-dark(#3a3f44,#9aa1a7);--line:light-dark(#d6d7d3,#2c3034);--card:light-dark(#ffffff,#1c1f22);--glass:light-dark(#a9cfe0,#3b6478);--acc:#0055bf;--accHi:light-dark(#0055bf,#6aa6ff);--accOnDark:#6aa6ff;--accInk:#fff;--dark:light-dark(#1b1e21,#22262a);--field:#25292d;--fieldLine:#747b82;--focus:light-dark(#17191b,#ffffff);--navH:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--navH) + 16px)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;caret-color:var(--accHi)}
-::selection{background:color-mix(in srgb,var(--accHi) 35%,transparent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;caret-color:var(--acc)}
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
 a{color:inherit;text-underline-offset:3px}
 h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,58px);max-width:20ch}
@@ -37,15 +37,18 @@ p{margin:0 0 12px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:44px;position:relative}
-.logo{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap}
-.logo i{width:22px;height:22px;border:3px solid var(--alu);background:var(--glass)}
+.logo{display:flex;align-items:center;min-height:44px;flex:none}
+.logo img{height:58px;width:auto;display:block}
+@media(max-width:720px){.logo img{height:50px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{background:#f3f3f0;border-radius:4px;padding:3px 6px}}
+:root[data-theme=dark] .logo img{background:#f3f3f0;border-radius:4px;padding:3px 6px}
 nav .links{display:flex;gap:20px;margin-left:auto;font-size:15px}
 nav .links a{text-decoration:none;color:var(--mute);display:flex;align-items:center;min-height:44px;white-space:nowrap}
 nav .links a:hover{color:var(--ink)}
 .phone{font-weight:600;white-space:nowrap;text-decoration:none;display:flex;align-items:center;min-height:44px}
 .menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:500 15px Onest,sans-serif;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 24px;border-radius:4px;background:var(--acc);color:var(--accInk);font:600 16px/1.2 Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color .15s ease-out}
-.btn:hover{background:#b23a15}
+.btn:hover{background:#00449a}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -80,20 +83,20 @@ input::placeholder,textarea::placeholder{color:#9aa1a7}
 .arearow label{position:relative}
 .arearow .num{padding-right:38px}
 .arearow .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#b4b9bd;pointer-events:none}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--accHi);height:44px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--accOnDark);height:44px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chips button{min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--fieldLine);background:transparent;color:#eceeef;font:14px Onest,sans-serif;cursor:pointer}
-.chips button:hover,.chips button[aria-pressed=true]{border-color:var(--accHi);background:#2a2420}
+.chips button:hover,.chips button[aria-pressed=true]{border-color:var(--accOnDark);background:#1c2a3d}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
 @media(min-width:600px){#sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .seg label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--fieldLine);border-radius:4px;padding:12px;cursor:pointer;font-size:15px;hyphens:auto;overflow-wrap:anywhere}
-.seg input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accHi)}
+.seg input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accOnDark)}
 .seg input:focus-visible{outline:none}
 .seg label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
-.seg label:has(input:checked){border-color:var(--accHi);background:#2a2420}
+.seg label:has(input:checked){border-color:var(--accOnDark);background:#1c2a3d}
 .seg small{display:block;color:#b4b9bd;font-size:14px}
 .check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-.check input{width:20px;height:20px;flex:none;accent-color:var(--accHi)}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--accOnDark)}
 .result{background:var(--field);border-radius:6px;padding:28px;position:sticky;top:calc(var(--navH) + 20px);container-type:inline-size}
 .result .big{font-size:clamp(28px,10.5cqi,50px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px}
 .result .perm{color:#b4b9bd;margin:0}
@@ -103,6 +106,12 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accHi);h
 .result td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:10px;vertical-align:-1px}
 .result .note{font-size:14px;color:#b4b9bd}
+.whygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px solid var(--ink);padding-top:24px}
+.whygrid p{color:var(--mute);margin:0}
+.systems{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px;margin-top:36px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.systems span{color:var(--mute);margin-right:auto}
+.systems b{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.01em;color:var(--accHi)}
+@media(max-width:900px){.whygrid{grid-template-columns:minmax(0,1fr);gap:20px}.systems span{flex-basis:100%}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);padding:0;margin:0}
 .steps li{list-style:none;padding:20px 20px 0 0}
 .steps b{display:block;font-size:40px;font-weight:600;color:var(--accHi);line-height:1;margin-bottom:12px}
@@ -132,7 +141,7 @@ details p{color:var(--mute);max-width:65ch;padding-bottom:16px}
 .err{color:#ff9b76;font-size:14px;font-weight:400}
 #lead input[aria-invalid=true]{border-color:#ff9b76}
 .consent{font-size:14px;color:#b4b9bd;margin:0}
-.ok{background:var(--field);border:1.5px solid var(--accHi);border-radius:6px;padding:20px}
+.ok{background:var(--field);border:1.5px solid var(--accOnDark);border-radius:6px;padding:20px}
 .ok p{margin:0 0 8px}
 .ok small{color:#b4b9bd}
 footer{border-top:1px solid #3d4247;font-size:14px;color:#b4b9bd;padding-top:20px;margin-top:48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -166,9 +175,9 @@ body{padding-bottom:76px}
 <body>
 
 <nav id="nav" aria-label="Основное меню"><div class="wrap">
-  <a class="logo" href="#top"><i aria-hidden="true"></i>Грань Фасад</a>
+  <a class="logo" href="#top"><img src="img/diadel-logo.png" alt="Диадел — конструкции из стекла" width="151" height="58"></a>
   <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Меню</button>
-  <div class="links" id="links"><a href="#uslugi">Услуги</a><a href="#raschet">Расчёт</a><a href="#etapy">Как работаем</a><a href="#raboty">Объекты</a><a href="#kontakty">Контакты</a></div>
+  <div class="links" id="links"><a href="#uslugi">Услуги</a><a href="#raschet">Расчёт</a><a href="#pochemu">О нас</a><a href="#raboty">Объекты</a><a href="#kontakty">Контакты</a></div>
   <a class="phone" href="tel:+79000000000">+7 900 000-00-00</a>
 </div></nav>
 
@@ -176,7 +185,7 @@ body{padding-bottom:76px}
 <header class="band hero" id="top"><div class="wrap">
   <div class="text">
     <h1>Панорамные окна и витражи из алюминия для коттеджей</h1>
-    <p class="lead">Фасады, окна и раздвижные двери под ключ: замер, проект, производство и монтаж своей бригадой. Тёплые профили для круглогодичного дома.</p>
+    <p class="lead">Фасады, окна и раздвижные двери под ключ в Москве и Московской области: замер, проект, собственное производство и монтаж своей бригадой.</p>
     <div class="acts"><a class="btn" href="#kontakty">Записаться на бесплатный замер</a><a class="btn ghost" href="#raschet">Рассчитать стоимость</a></div>
   </div>
   <div class="facts">
@@ -224,7 +233,17 @@ body{padding-bottom:76px}
   </div>
 </div></section>
 
-<section class="band" id="etapy"><div class="wrap">
+<section class="band" id="pochemu"><div class="wrap why">
+  <h2>Почему «Диадел»</h2>
+  <div class="whygrid">
+    <div><h3>Собственное производство</h3><p>Режем и собираем профиль сами: контролируем качество каждого узла и сроки, без посредников и наценок.</p></div>
+    <div><h3>Проект под ваш дом</h3><p>Индивидуальный подход: подбираем систему, раскладку и стекло под архитектуру дома и ваш бюджет, работаем с архитекторами и застройщиками.</p></div>
+    <div><h3>Большой опыт</h3><p>Знаем, как ведут себя высокие витражи, тяжёлые порталы и угловое остекление в загородном доме зимой и летом.</p></div>
+  </div>
+  <div class="systems"><span>Работаем на профильных системах</span><b>Alutech</b><b>Sial</b><b>Татпроф</b></div>
+</div></section>
+
+<section class="band" id="etapy" style="padding-top:0"><div class="wrap">
   <h2>От замера до сдачи объекта</h2>
   <ol class="steps">
     <li><b>1</b><h3>Замер</h3><p>Приезжаем в удобный день, снимаем размеры проёмов, обсуждаем профиль и стекло.</p></li>
@@ -270,7 +289,7 @@ body{padding-bottom:76px}
       <div id="done" class="ok" role="status" tabindex="-1" hidden></div>
     </div>
   </div>
-  <footer><span>© 2026 Грань Фасад. Остекление коттеджей и частных домов.</span><span>Название, контакты и цены на странице — примеры.</span></footer>
+  <footer><span>© 2026 ООО «Диадел». Алюминиевое остекление коттеджей в Москве и Московской области.</span><span>Телефон, почта, цены и примеры объектов на странице пока условные.</span></footer>
 </div></section>
 </main>
 
@@ -325,8 +344,8 @@ $('toLead').addEventListener('click',()=>{const m=$('msg');if(!m.value.trim()||m
 const svcIcon=k=>{
   const f='var(--alu)',g='var(--glass)';
   if(k==0)return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="70" y="20" width="260" height="150" fill="${g}"/>${[0,1,2,3,4].map(i=>`<rect x="${70+i*63.5}" y="20" width="6" height="150" fill="${f}"/>`).join('')}<rect x="70" y="20" width="260" height="6" fill="${f}"/><rect x="70" y="85" width="260" height="5" fill="${f}"/><path d="M80 30 L140 30 L90 80Z" fill="#fff" opacity=".35"/></svg>`;
-  if(k==1)return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="120" y="25" width="160" height="120" fill="${f}"/><rect x="132" y="37" width="64" height="96" fill="${g}"/><rect x="204" y="37" width="64" height="96" fill="${g}"/><rect x="188" y="80" width="5" height="14" rx="2" fill="#e8562a"/><path d="M140 45 L180 45 L145 85Z" fill="#fff" opacity=".35"/></svg>`;
-  return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="20" width="320" height="150" fill="${f}"/><rect x="52" y="32" width="150" height="138" fill="${g}"/><rect x="178" y="32" width="170" height="138" fill="${g}" opacity=".8"/><rect x="176" y="32" width="6" height="138" fill="${f}"/><path d="M230 100 h50 m-10 -8 l10 8 -10 8" stroke="#e8562a" stroke-width="4" fill="none"/><path d="M60 40 L120 40 L66 100Z" fill="#fff" opacity=".35"/></svg>`;
+  if(k==1)return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="120" y="25" width="160" height="120" fill="${f}"/><rect x="132" y="37" width="64" height="96" fill="${g}"/><rect x="204" y="37" width="64" height="96" fill="${g}"/><rect x="188" y="80" width="5" height="14" rx="2" fill="var(--acc)"/><path d="M140 45 L180 45 L145 85Z" fill="#fff" opacity=".35"/></svg>`;
+  return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="20" width="320" height="150" fill="${f}"/><rect x="52" y="32" width="150" height="138" fill="${g}"/><rect x="178" y="32" width="170" height="138" fill="${g}" opacity=".8"/><rect x="176" y="32" width="6" height="138" fill="${f}"/><path d="M230 100 h50 m-10 -8 l10 8 -10 8" stroke="var(--acc)" stroke-width="4" fill="none"/><path d="M60 40 L120 40 L66 100Z" fill="#fff" opacity=".35"/></svg>`;
 };
 const SVC=[
  ['Фасадное остекление','Стоечно-ригельные витражи на 1–2 этажа, светопрозрачные фасады и зенитные фонари в кровле.',['Высота до 6 м без перекладин','Статический расчёт','Цвет по RAL'],['Стоечно-ригельная система','каркас из вертикальных стоек и горизонтальных ригелей, держит стекло на всю высоту стены.'],'от 30 000 ₽/м²'],
