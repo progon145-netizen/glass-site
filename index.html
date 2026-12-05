@@ -130,8 +130,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accOnDar
 .systems span{color:var(--mute);margin-right:auto}
 .systems b{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.01em;color:var(--accHi)}
 @media(max-width:900px){.whygrid{grid-template-columns:minmax(0,1fr);gap:20px}.systems span{flex-basis:100%}}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);padding:0;margin:0}
-.steps li{list-style:none;padding:20px 20px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;border-top:2px solid var(--ink);padding:0;margin:0}
+.steps li{list-style:none;padding:20px 0 0}
+.steps img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:16px;background:var(--line)}
 .steps b{display:block;font-size:40px;font-weight:600;color:var(--accHi);line-height:1;margin-bottom:12px}
 .steps p{color:var(--mute);font-size:15px}
 .works{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
@@ -147,6 +148,10 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accOnDar
 details{border-bottom:1px solid var(--line)}
 summary{font-weight:600;font-size:18px;cursor:pointer;padding:14px 0;min-height:44px}
 details p{color:var(--mute);max-width:65ch;padding-bottom:16px}
+.cphoto{position:relative;margin:0 0 40px;border-radius:6px;overflow:hidden;aspect-ratio:21/8;background:#111}
+.cphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;display:block}
+.cphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--dark))}
+@media(max-width:600px){.cphoto{aspect-ratio:4/3;margin-bottom:28px}.cphoto img{object-position:72% 50%}}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .info .big{font-size:clamp(26px,3vw,32px);font-weight:600;text-decoration:none;display:inline-block;margin:8px 0}
 .info .big:hover{text-decoration:underline}
@@ -273,10 +278,10 @@ body{padding-bottom:76px}
 <section class="band" id="etapy" style="padding-top:0"><div class="wrap">
   <h2>От замера до сдачи объекта</h2>
   <ol class="steps">
-    <li><b>1</b><h3>Замер</h3><p>Приезжаем в удобный день, снимаем размеры проёмов, обсуждаем профиль и стекло.</p></li>
-    <li><b>2</b><h3>Проект и смета</h3><p>Чертёж раскладки, статический расчёт для высоких витражей, фиксированная цена в договоре.</p></li>
-    <li><b>3</b><h3>Производство</h3><p>Резка и сборка профиля, заказ стеклопакетов по размерам. Обычно 3–5 недель.</p></li>
-    <li><b>4</b><h3>Монтаж</h3><p>Своя бригада, герметизация монтажного шва, вывоз мусора и акт сдачи.</p></li>
+    <li><img src="img/step-zamer.webp" alt="Мастер измеряет оконный проём лазерным дальномером в строящемся доме" width="900" height="600" loading="lazy"><b>1</b><h3>Замер</h3><p>Приезжаем в удобный день, снимаем размеры проёмов, обсуждаем профиль и стекло.</p></li>
+    <li><img src="img/step-proekt.webp" alt="Чертёж фасада с витражом, образец алюминиевого профиля и стеклопакета на столе" width="900" height="600" loading="lazy"><b>2</b><h3>Проект и смета</h3><p>Чертёж раскладки, статический расчёт для высоких витражей, фиксированная цена в договоре.</p></li>
+    <li><img src="img/step-proizvodstvo.webp" alt="Цех: станок для резки алюминиевого профиля и сборка рамы" width="900" height="600" loading="lazy"><b>3</b><h3>Производство</h3><p>Резка и сборка профиля, заказ стеклопакетов по размерам. Обычно 3–5 недель.</p></li>
+    <li><img src="img/step-montazh.webp" alt="Монтажники устанавливают большой стеклопакет в витраж коттеджа" width="900" height="600" loading="lazy"><b>4</b><h3>Монтаж</h3><p>Своя бригада, герметизация монтажного шва, вывоз мусора и акт сдачи.</p></li>
   </ol>
 </div></section>
 
@@ -297,6 +302,7 @@ body{padding-bottom:76px}
 </div></section>
 
 <section class="band dark" id="kontakty"><div class="wrap">
+  <figure class="cphoto"><img src="img/contact-terrace.webp" alt="Вечерняя терраса: открытый раздвижной портал в освещённую гостиную" width="1600" height="900" loading="lazy"></figure>
   <div class="contact">
     <div class="info">
       <h2>Обсудим ваш дом</h2>
@@ -308,7 +314,7 @@ body{padding-bottom:76px}
     <div>
       <form id="lead" novalidate>
         <label>Имя<input id="name" name="name" autocomplete="name"></label>
-        <label>Телефон <span class="req" aria-hidden="true">*</span><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="telErr"><span class="err" id="telErr"></span></label>
+        <label><span>Телефон <span class="req" aria-hidden="true">*</span></span><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="telErr"><span class="err" id="telErr"></span></label>
         <label>Что нужно остеклить<textarea id="msg" name="msg" rows="3" placeholder="Например: витраж в гостиной 6 × 5 м и 8 окон"></textarea></label>
         <button class="btn" type="submit">Записаться на бесплатный замер</button>
         <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
