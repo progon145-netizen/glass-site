@@ -139,7 +139,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accOnDar
 .work:first-child{grid-row:span 2}
 .work .ph{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#dbe7ec}
 .work:first-child .ph{aspect-ratio:auto;height:calc(100% - 110px);min-height:260px}
-.work svg{width:100%;height:100%;display:block}
+.work img{width:100%;height:100%;object-fit:cover;display:block}
 .work h3{margin-top:12px}
 .work p{color:var(--mute);font-size:15px;margin:0}
 .work .res{color:var(--ink);font-weight:500}
@@ -207,7 +207,7 @@ body{padding-bottom:76px}
 <nav id="nav" class="over" aria-label="Основное меню"><div class="wrap">
   <a class="logo" href="#top"><img class="lb" src="img/diadel-logo.png" alt="Диадел — конструкции из стекла" width="151" height="58"><img class="lw" src="img/diadel-logo-white.png" alt="Диадел — конструкции из стекла" width="151" height="58"></a>
   <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Меню</button>
-  <div class="links" id="links"><a href="#uslugi">Услуги</a><a href="#raschet">Расчёт</a><a href="#pochemu">О нас</a><a href="#raboty">Объекты</a><a href="#kontakty">Контакты</a></div>
+  <div class="links" id="links"><a href="#uslugi">Услуги</a><a href="#raschet">Расчёт</a><a href="#pochemu">О нас</a><a href="#raboty">Решения</a><a href="#kontakty">Контакты</a></div>
   <a class="phone" href="tel:+79000000000">+7 900 000-00-00</a>
 </div></nav>
 
@@ -286,8 +286,8 @@ body{padding-bottom:76px}
 </div></section>
 
 <section class="band" id="raboty" style="padding-top:0"><div class="wrap">
-  <h2>Примеры объектов</h2>
-  <p class="subnote">Рисунки — временные: сюда встанут фотографии ваших объектов.</p>
+  <h2>Типовые решения</h2>
+  <p class="subnote">Так выглядят решения, которые мы делаем. Фото — иллюстрации; скоро здесь будут снимки наших объектов.</p>
   <div class="works" id="works"></div>
 </div></section>
 
@@ -322,7 +322,7 @@ body{padding-bottom:76px}
       <div id="done" class="ok" role="status" tabindex="-1" hidden></div>
     </div>
   </div>
-  <footer><span>© 2026 ООО «Диадел». Алюминиевое остекление коттеджей в Москве и Московской области.</span><span>Телефон, почта, цены и примеры объектов пока условные. Фотографии на сайте — иллюстрации, не снимки выполненных объектов.</span></footer>
+  <footer><span>© 2026 ООО «Диадел». Алюминиевое остекление коттеджей в Москве и Московской области.</span><span>Телефон, почта и цены пока условные. Фотографии на сайте — иллюстрации, не снимки выполненных объектов.</span></footer>
 </div></section>
 </main>
 
@@ -383,16 +383,10 @@ const SVC=[
 $('svc').innerHTML=SVC.map((s,i)=>`<article class="svc">${svcIcon(i)}<div class="in"><h3>${s[0]}</h3><p style="color:var(--mute)">${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="term"><b>${s[3][0]}</b> — ${s[3][1]}</p><div class="price">${s[4]}</div></div></article>`).join('');
 
 const WK=[
- ['Дом из клеёного бруса, Истра','Тёплая фасадная система в гостиной.','Витраж 5,8 × 7 м, монтаж за 9 дней','#c9a77a'],
- ['Барнхаус, Новая Рига','Торцевой витраж под фронтон и портал на террасу.','Фронтон 7 м, портал 4,5 м','#4a5056'],
- ['Каменный коттедж, Звенигород','Замена окон на алюминиевые, графит RAL 7016.','24 окна за 3 дня','#bdb6aa']];
-const glassG=i=>`<linearGradient id="gw${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset="1" stop-color="#f2c27a"/></linearGradient>`;
-$('works').innerHTML=WK.map((w,i)=>{
-  const G=`url(#gw${i})`;let body,glass;
-  if(i==0){body=`<rect x="90" y="70" width="220" height="130" fill="${w[3]}"/><rect x="80" y="60" width="240" height="14" fill="#5b4632"/>`;glass=`<rect x="110" y="85" width="180" height="105" fill="${G}"/><path d="M155 85V190M200 85V190M245 85V190M110 120H290" stroke="#2b2f33" stroke-width="4"/>`}
-  else if(i==1){body=`<path d="M120 200 V100 L200 35 L280 100 V200Z" fill="${w[3]}"/>`;glass=`<path d="M140 190 V105 L200 60 L260 105 V190Z" fill="${G}"/><path d="M200 60V190M140 125H260M170 82V190M230 82V190" stroke="#2b2f33" stroke-width="4"/>`}
-  else{body=`<rect x="75" y="45" width="250" height="155" fill="${w[3]}"/><rect x="65" y="35" width="270" height="14" fill="#55524c"/>`;glass='';for(let r=0;r<2;r++)for(let c=0;c<4;c++)glass+=`<rect x="${95+c*58}" y="${70+r*62}" width="36" height="${r?52:46}" fill="${G}" stroke="#2b2f33" stroke-width="4"/>`}
-  return `<div class="work"><div class="ph"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${glassG(i)}</defs><rect width="400" height="220" fill="#dbe7ec"/>${body}${glass}<rect y="198" width="400" height="22" fill="#6b7a5a"/></svg></div><h3>${w[0]}</h3><p class="res">${w[2]}</p><p>${w[1]}</p></div>`}).join('');
+ ['Дом из клеёного бруса','Витраж гостиной в два света','Тёплая стоечно-ригельная система и окна в графитовом профиле в тон.','img/work-brus.webp',1600,900,'Дом из светлого клеёного бруса с витражом гостиной во всю высоту в графитовых рамах'],
+ ['Барнхаус','Стеклянный фронтон и портал на террасу','Торец под крышей полностью из стекла, внизу подъёмно-сдвижной портал на деревянную террасу.','img/work-barnhouse.webp',900,507,'Чёрный барнхаус с застеклённым фронтоном и открытым порталом на террасу среди берёз'],
+ ['Каменный коттедж','Высокие окна и входная группа','Алюминиевые окна в пол и стеклянные двери в графитовом цвете RAL 7016.','img/work-stone.webp',900,507,'Двухэтажный коттедж из светлого камня с высокими окнами в графитовых рамах']];
+$('works').innerHTML=WK.map(w=>`<div class="work"><div class="ph"><img src="${w[3]}" alt="${w[6]}" width="${w[4]}" height="${w[5]}" loading="lazy"></div><h3>${w[0]}</h3><p class="res">${w[1]}</p><p>${w[2]}</p></div>`).join('');
 
 
 
